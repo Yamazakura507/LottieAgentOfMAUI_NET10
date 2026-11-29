@@ -25,7 +25,7 @@ In addition to playback, the library can modify individual elements of a Lottie 
 | System.Text.Json | Reading and modifying Lottie JSON |
 | Microsoft.Extensions.DependencyInjection | Service and handler registration |
 
-> **Current platform configuration:** The project file currently targets only **net10.0-windows10.0.19041.0**. The minimum Windows version specified in the project settings is **10.0.17763.0**. Using MAUI and SkiaSharp does not by itself mean that Android, iOS, or macOS are included in the current build configuration.
+> **Current platform configuration:** The project targets **Android** (`net10.0-android`, minimum API 21) and **Windows** (`net10.0-windows10.0.19041.0`, minimum Windows version **10.0.17763.0**). iOS and Mac Catalyst are not included in the current target-framework list. On 29 November 2026, both Android and Windows targets compiled successfully with zero warnings and zero errors. This verifies build compatibility, not runtime behavior on physical devices.
 
 ## Repository Structure
 
