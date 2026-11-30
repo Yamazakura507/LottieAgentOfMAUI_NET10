@@ -124,7 +124,7 @@ public partial class LottieView : SKCanvasView
             nameof(Progress),
             typeof(double),
             typeof(LottieView),
-            0d,
+            1d,
             BindingMode.TwoWay,
             validateValue: (_, value) => value is double progress && progress >= 0 && progress <= 1,
             propertyChanged: (bindable, _, value) => ((LottieView)bindable).Seek((double)value));
