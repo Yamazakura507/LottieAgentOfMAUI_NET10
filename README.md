@@ -25,7 +25,7 @@ In addition to playback, the library can modify individual elements of a Lottie 
 | System.Text.Json | Reading and modifying Lottie JSON |
 | Microsoft.Extensions.DependencyInjection | Service and handler registration |
 
-> **Current platform configuration:** The project targets **Android** (`net10.0-android`, minimum API 21) and **Windows** (`net10.0-windows10.0.19041.0`, minimum Windows version **10.0.17763.0**). iOS and Mac Catalyst are not included in the current target-framework list. On 29 November 2026, both Android and Windows targets compiled successfully with zero warnings and zero errors. This verifies build compatibility, not runtime behavior on physical devices.
+> **Current platform configuration:** Target frameworks are conditional in `LottieAgent.csproj`. Linux builds target Android only (`net10.0-android`, minimum API 21). Non-Linux builds additionally include iOS and Mac Catalyst (`net10.0-ios` and `net10.0-maccatalyst`, minimum OS 15.0). Windows hosts also include `net10.0-windows10.0.19041.0` (minimum Windows version **10.0.17763.0**). Frameworks still require the matching .NET MAUI workloads and platform toolchains. On 3 December 2026, the Android and Windows `LottieAgent` project references compiled as part of the MAUI test-app build; the consuming Android app then failed later during AAPT2 resource packaging. The Windows test-app build completed successfully. These are build checks, not device runtime verification.
 
 ## Repository Structure
 
@@ -264,20 +264,29 @@ LoadingAnimation.ModifierNotApplied += targetName =>
 
 ## Building
 
-Building the project requires a Windows environment with the .NET 10 SDK and the .NET MAUI workload installed.
+Building requires the .NET 10 SDK and the .NET MAUI workload. The framework list is conditional:
 
-Install the MAUI workload if necessary:
+- Linux hosts: Android only.
+- Non-Linux hosts: Android, iOS and Mac Catalyst are included.
+- Windows hosts: Windows is also included.
+
+The presence of a target framework in the project does not guarantee that its native toolchain is installed. Android requires the Android SDK; iOS and Mac Catalyst require Xcode on macOS (or a configured paired Mac when building from Windows); Windows requires the Windows App SDK targeting pack.
+
+Install MAUI workloads where needed:
 
 ~~~powershell
 dotnet workload install maui
 ~~~
 
-Restore dependencies and build the project from the repository root:
+Build a specific target from the repository root. For example:
 
 ~~~powershell
 dotnet restore ./LottieAgent/LottieAgent.csproj
+dotnet build ./LottieAgent/LottieAgent.csproj --configuration Release --framework net10.0-android
 dotnet build ./LottieAgent/LottieAgent.csproj --configuration Release --framework net10.0-windows10.0.19041.0
 ~~~
+
+On macOS, the corresponding targets can be built with `net10.0-ios` and `net10.0-maccatalyst` after Xcode is configured.
 
 ## License
 
